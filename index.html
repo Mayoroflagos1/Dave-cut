@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- OSM -->
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<title>David’s Cut | Barbershop</title>
+<meta name="description" content="David’s Cut: home barbing anywhere in Lagos. Book a cut, beard trim, tint or dye at your door.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="banner" id="banner" hidden><span id="bannerText"></span><a href="#book">Book now</a><button id="bannerX" type="button" aria-label="Close banner">×</button></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#home" aria-label="David’s Cut home"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="31"/><circle class="st" cx="32" cy="32" r="27.5" stroke-width="1.2" opacity=".55"/><g transform="translate(0 3) rotate(35 32 32)"><rect class="fg" x="24.4" y="8" width="2.4" height="9" rx="1.1"/><rect class="fg" x="27.6" y="8" width="2.4" height="9" rx="1.1"/><rect class="fg" x="30.8" y="8" width="2.4" height="9" rx="1.1"/><rect class="fg" x="34" y="8" width="2.4" height="9" rx="1.1"/><rect class="fg" x="37.2" y="8" width="2.4" height="9" rx="1.1"/><rect class="fg" x="24" y="16" width="16" height="5" rx="1.2"/><rect class="fg" x="25" y="21" width="14" height="27" rx="6"/><circle class="bg" cx="32" cy="28.5" r="2.2"/><rect class="bg" x="28.6" y="35" width="6.8" height="1.6" rx=".8"/><rect class="bg" x="28.6" y="39" width="6.8" height="1.6" rx=".8"/></g></svg><span>David’s Cut</span></a>
+    <nav>
+      <a href="#styles">Hairstyles</a>
+      <a href="#find">Find my style</a>
+      <a href="#prices">Prices</a>
+      <a href="#home-service">Home service</a>
+      <a href="#visit">Visit</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark mode">Dark mode</button>
+      <a class="btn" href="#book">Book now</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="backbar" id="backbar" hidden><button class="back" id="back" type="button">← Back</button></div>
+    <div class="view" data-view="home">
+    <div class="hero">
+      <div>
+        <h1>Clean cuts. Sharp lines. At your door.</h1>
+        <p class="lede">Home barbing from Ayobo to anywhere in Lagos. Pick your time and David comes to you.</p>
+        <p class="promo">First booking? Get 10% off the service price.</p>
+        <div class="row"><a class="btn" href="#book">Book a visit</a><a class="btn alt" href="https://wa.me/2349138495862" target="_blank" rel="noopener">WhatsApp +234 913 849 5862</a></div>
+        <p class="status"><span class="dot" id="dot"></span><span id="statusText">Checking hours…</span></p>
+      </div>
+
+      <div class="tiles">
+          <a class="tile" href="#book"><b>Book a visit <em>→</em></b><span>Pick a service, style, day and time</span></a>
+          <a class="tile" href="#styles"><b>Hairstyles <em>→</em></b><span>Fades, tapers, waves and more</span></a>
+          <a class="tile" href="#find"><b>Find my style <em>→</em></b><span>Snap a photo or answer three questions</span></a>
+          <a class="tile" href="#prices"><b>Prices <em>→</em></b><span>Every cut, priced in naira, plus transport</span></a>
+          <a class="tile" href="#home-service"><b>Home service <em>→</em></b><span>Anywhere in Lagos, we come to you</span></a>
+          <a class="tile" href="#visit"><b>Hours and coverage <em>→</em></b><span>When we’re open and where we work</span></a>
+          <a class="tile" href="#faq"><b>Questions <em>→</em></b><span>Payment, cancelling and how it works</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="view" data-view="book"><div class="narrow">
+      <div class="book" id="book">
+        <div id="form">
+          <h2>Book a visit</h2>
+          <fieldset><legend>Service</legend><div class="opts" id="services"></div></fieldset>
+          <fieldset><legend>Hairstyle</legend><div class="opts" id="styles"></div></fieldset>
+          <fieldset><legend>Day</legend><div class="opts" id="days"></div></fieldset>
+          <fieldset><legend>Time</legend><div class="opts" id="times"></div></fieldset>
+          <fieldset><legend><label for="phone">Phone number</label></legend><input type="text" id="phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 0803 000 0000"></fieldset>
+          <fieldset><legend><label for="address">Your address in Lagos</label></legend><input type="text" id="address" autocomplete="street-address" placeholder="Street and area"></fieldset>
+          <p class="note">David uses your name, phone number and address only to arrange your visit.</p>
+          <label class="chk"><input type="checkbox" id="first"> This is my first booking (10% off the service price)</label>
+          <fieldset><legend><label for="note">Notes for David (optional)</label></legend><input type="text" id="note" placeholder="Reference photo link, length, what to keep"></fieldset>
+          <fieldset><legend><label for="name">Your name</label></legend><input type="text" id="name" autocomplete="given-name" placeholder="First name"></fieldset>
+          <p class="note">Home service comes with a transport payment, paid before David comes. He confirms the amount with you. Cancel at least 12 hours before and it moves to your next booking.</p>
+          <button class="btn" id="go" type="button">Confirm booking</button>
+          <p class="msg" id="msg" role="status"></p>
+        </div>
+        <div class="done" id="done" hidden>
+          <h2>Almost done</h2>
+          <p id="summary"></p>
+          <div class="row"><a class="btn" id="wa" href="https://wa.me/2349138495862" target="_blank" rel="noopener">Send to David on WhatsApp</a><button class="btn alt" id="again" type="button">Book another</button></div>
+          <p class="msg">Your booking is confirmed once David replies and the transport is paid.</p>
+        </div>
+      </div>
+    </div>
+
+    </div>
+    <div class="view" data-view="prices"><section id="prices">
+      <h2 class="s">Prices</h2>
+      <p class="note">These prices are for the service. Home service comes with a transport payment, which David confirms when you book. It is paid before he comes. First booking: 10% off the service price.</p>
+      <ul class="menu">
+        <li><b>Cutting</b><span>Full haircut at your door</span><em>₦2,500</em></li>
+        <li><b>Beard and dye</b><span>Beard shaped and trimmed, with colour</span><em>₦5,000</em></li>
+        <li><b>Tint</b><span>Hair tint, applied at home</span><em>₦7,000</em></li>
+        <li><b>Shape and dye</b><span>Clean shape-up with colour</span><em>₦3,000</em></li>
+        <li><b>Group or event</b><span>Weddings, groomsmen, family days, several people in one visit</span><em>Up to ₦50,000</em></li>
+        
+        
+      </ul>
+    </section>
+
+    </div>
+    <div class="view" data-view="styles"><section id="styles-sec">
+      <h2 class="s">Hairstyles</h2>
+      <p class="lede">Pick the look you want and we’ll lock it in when you book. Photos are style examples.</p>
+      <div class="cards" id="styleCards"></div>
+    </section></div>
+    <div class="view" data-view="find"><section id="find-sec">
+      <h2 class="s">Find my style</h2>
+      <p class="lede">We’ll suggest the cut that suits you. Don’t like it? Change it to any other style before you book.</p>
+      <div class="finder">
+        <div class="fbox" id="waBox">
+          <h3>Send your photo to David</h3>
+          <p class="note">No account needed. Open WhatsApp, attach a clear photo of your face, and David will tell you which style suits you.</p>
+          <a class="btn" href="https://wa.me/2349138495862?text=Hello%20David%2C%20I%20would%20like%20advice%20on%20which%20hairstyle%20suits%20me.%20I%20am%20sending%20a%20photo%20of%20my%20face." target="_blank" rel="noopener">Message David on WhatsApp</a>
+        </div>
+        <div class="fbox">
+          <h3>Or answer three questions</h3>
+          <fieldset><legend>Face shape</legend><div class="opts" id="qFace"></div></fieldset>
+          <fieldset><legend>Do you wear a beard?</legend><div class="opts" id="qBeard"></div></fieldset>
+          <fieldset><legend>The look you want</legend><div class="opts" id="qLook"></div></fieldset>
+          <button class="btn" id="quizGo" type="button">Suggest my style</button>
+          <p class="msg" id="qMsg" role="status"></p>
+        </div>
+      </div>
+      <div class="result" id="res" hidden>
+        <div class="pic" id="rpic"></div>
+        <div>
+          <h3 id="rname"></h3>
+          <p id="rwhy"></p>
+          <p class="note">Not feeling it? Change the style:</p>
+          <div class="opts" id="ralts"></div>
+          <div class="row"><a class="btn" id="rbook" href="#book">Book this style</a></div>
+        </div>
+      </div>
+    </section></div>
+    <div class="view" data-view="home-service"><section id="home-sec">
+      <h2 class="s">Home service</h2>
+      <p class="lede">Every service is at your door. David is based in Ayobo and covers anywhere in Lagos. No queue, no travel. David brings the clippers and the clean finish to you.</p>
+      <ol class="steps">
+        <li>Book a day and time, and choose your style.</li>
+        <li>David confirms your address, arrival time and the transport payment, which is paid before he comes.</li>
+        <li>He arrives with a full kit, cape and a clean setup, and leaves your space tidy.</li>
+      </ol>
+      <div class="policy" id="cancel"><h3>Cancellation</h3><ul><li>Cancel or change your time at least 12 hours before. Your transport payment moves to your next booking.</li><li>Cancel later than that, or if no one is at the address when David arrives, the transport payment is not refunded.</li><li>If David has to cancel, you get your transport payment back or a new time.</li></ul></div>
+      <ul class="menu">
+        <li><b>Cutting</b><span>Full haircut</span><em>₦2,500</em></li>
+        <li><b>Beard and dye</b><span>Beard shaped and trimmed, with colour</span><em>₦5,000</em></li>
+        <li><b>Tint</b><span>Hair tint</span><em>₦7,000</em></li>
+        <li><b>Shape and dye</b><span>Shape-up with colour</span><em>₦3,000</em></li>
+        <li><b>Group or event</b><span>Weddings, groomsmen, family days, several people in one visit</span><em>Up to ₦50,000</em></li>
+      </ul>
+      <div class="row">
+        <a class="btn" href="#book">Book a visit</a>
+        <a class="btn alt" href="#book" data-service="Group or event">Book for a group or event</a>
+      </div>
+    </section></div>
+    <div class="view" data-view="visit"><section id="visit">
+      <div class="two">
+        <div>
+          <h2 class="s">Booking hours</h2>
+          <table class="hours" id="hours"></table>
+        </div>
+        <div>
+          <h2 class="s">Where we work</h2>
+          <address>Based in Ayobo, Lagos.<br>Home visits anywhere in Lagos.<br>Call or message to book your slot.</address>
+          <a class="phone" href="tel:+2349138495862">+234 913 849 5862</a>
+          <div class="row"><a class="btn" href="tel:+2349138495862">Call</a><a class="btn alt" href="https://wa.me/2349138495862" target="_blank" rel="noopener">WhatsApp</a></div>
+          <div class="qr"><div id="qrBox" class="qrbox"></div><p class="note">Scan to open this website. Show it to friends or put it on a card.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+    <div class="view" data-view="faq"><section id="faq-sec">
+      <h2 class="s">Questions</h2>
+      <div class="faq">
+        <details><summary>How does home service work?</summary><p>David comes to your address anywhere in Lagos. Book a time, and he replies to confirm your address, arrival time and the transport payment.</p></details>
+        <details><summary>How do I pay?</summary><p>The transport payment is made before David comes. When he replies to your booking he will tell you how to pay it, and how to pay for the service.</p></details>
+        <details><summary>What is the transport payment for?</summary><p>It covers David’s travel to you. The amount depends on where you are in Lagos, and he confirms it when you book.</p></details>
+        <details><summary>Can I cancel or change my time?</summary><p>Yes. Tell David at least 12 hours before and your transport payment moves to your next booking. Cancel later, or be out when he arrives, and it is not refunded. If David has to cancel, you get your transport payment back or a new time.</p></details>
+        <details><summary>What if I am running late?</summary><p>Message David on WhatsApp straight away so he can plan his morning.</p></details>
+        <details><summary>When can I book?</summary><p>See the Hours and coverage page. The booking form only shows times that are free.</p></details>
+        <details><summary>How do I choose a style?</summary><p>Browse the Hairstyles page, use Find my style, or send David a photo on WhatsApp and he will advise you.</p></details>
+        <details><summary>Is there a discount for my first booking?</summary><p>Yes. Your first booking gets 10% off the service price. Tick the box on the booking form.</p></details>
+        <details><summary>Who can see my details?</summary><p>David uses your name, phone number and address only to arrange your visit.</p></details>
+      </div>
+    </section></div>
+    <div class="view" data-view="admin"><div id="app"></div></div></main>
+
+  <footer><span>© David’s Cut</span><span>Home barbing across Lagos · <a href="tel:+2349138495862">+234 913 849 5862</a></span><span class="sig">Designed by OSM</span><a href="#faq">FAQ</a><a href="#admin">Admin</a></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
